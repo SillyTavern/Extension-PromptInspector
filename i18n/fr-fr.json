@@ -1,0 +1,14 @@
+{
+    "Stop Inspecting": "Arrêter l'inspection",
+    "Inspect Prompts": "Inspecter les prompts",
+    "Toggle prompt inspection": "Activer ou désactiver l'inspection des prompts",
+    "Prompt inspection is now enabled": "L'inspection des prompts est activée",
+    "Prompt inspection is now disabled": "L'inspection des prompts est désactivée",
+    "Invalid JSON": "JSON invalide",
+    "Failed to convert JSON to YAML": "Échec de la conversion du JSON en YAML",
+    "Failed to convert YAML to JSON": "Échec de la conversion du YAML en JSON",
+    "Cancel generation": "Annuler la génération",
+    "Save changes": "Enregistrer les modifications",
+    "Discard changes": "Ignorer les modifications",
+    "View and Edit the prompt": "Voir et modifier le prompt"
+}

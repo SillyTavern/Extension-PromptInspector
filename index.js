@@ -57,7 +57,7 @@ let inspectFormat = localStorage.getItem('promptInspectorFormat') || 'json';
 
 function toggleInspectNext() {
     inspectEnabled = !inspectEnabled;
-    toastr.info(`Prompt inspection is now ${inspectEnabled ? 'enabled' : 'disabled'}`);
+    toastr.info(inspectEnabled ? t`Prompt inspection is now enabled` : t`Prompt inspection is now disabled`);
     localStorage.setItem('promptInspectorEnabled', String(inspectEnabled));
 }
 
@@ -95,7 +95,7 @@ eventSource.on(event_types.CHAT_COMPLETION_PROMPT_READY, async (data) => {
         console.debug('Prompt Inspector: Prompt updated');
     } catch (e) {
         console.error('Prompt Inspector: Invalid JSON');
-        toastr.error('Invalid JSON');
+        toastr.error(t`Invalid JSON`);
     }
 });
 
@@ -131,7 +131,7 @@ function jsonToYaml(json) {
         return SillyTavern.libs.yaml.stringify(obj, { lineWidth: 0 });
     } catch (e) {
         console.error('Prompt Inspector: Failed to convert JSON to YAML', e);
-        toastr.error('Failed to convert JSON to YAML');
+        toastr.error(t`Failed to convert JSON to YAML`);
         throw e;
     }
 }
@@ -143,7 +143,7 @@ function yamlToJson(yaml) {
     }
     catch (e) {
         console.error('Prompt Inspector: Failed to convert YAML to JSON', e);
-        toastr.error('Failed to convert YAML to JSON');
+        toastr.error(t`Failed to convert YAML to JSON`);
         throw e;
     }
 }
@@ -171,7 +171,7 @@ async function showPromptInspector(input) {
 
     /** @type {import('../../../popup').CustomPopupButton} */
     const customButton = {
-        text: 'Cancel generation',
+        text: t`Cancel generation`,
         result: POPUP_RESULT.CANCELLED,
         appendAtEnd: true,
         action: async () => {
@@ -179,7 +179,7 @@ async function showPromptInspector(input) {
             await popup.complete(POPUP_RESULT.CANCELLED);
         },
     };
-    const popup = new Popup(template, POPUP_TYPE.CONFIRM, '', { wide: true, large: true, okButton: 'Save changes', cancelButton: 'Discard changes', customButtons: [customButton] });
+    const popup = new Popup(template, POPUP_TYPE.CONFIRM, '', { wide: true, large: true, okButton: t`Save changes`, cancelButton: t`Discard changes`, customButtons: [customButton] });
     const result = await popup.show();
 
     // If the user cancels, return the original input
